@@ -1,12 +1,12 @@
 // ==UserScript==
 // @name         美团FC-可视化自定义批量外呼
 // @namespace    http://tampermonkey.net/
-// @version      109.6
-// @description  优化功能1
+// @version      109.8
+// @description  修复存储解析崩溃、联动中断、无响应误判
 // @match        https://fc-ops.sankuai.com/*
 // @grant        none
-// @updateURL    https://cdn.jsdelivr.net/gh/xback111/fc-auto-dial@main/fc-auto-dial.user.js
-// @downloadURL  https://cdn.jsdelivr.net/gh/xback111/fc-auto-dial@main/fc-auto-dial.user.js
+// @updateURL    https://gh-proxy.com/https://raw.githubusercontent.com/xback111/fc-auto-dial/main/fc-auto-dial.user.js
+// @downloadURL  https://gh-proxy.com/https://raw.githubusercontent.com/xback111/fc-auto-dial/main/fc-auto-dial.user.js
 // ==/UserScript==
 
 (function () {
@@ -15,10 +15,10 @@
     // =====================================================================
     // 配置区
     // =====================================================================
-    const SCRIPT_VERSION = '109.6';
+    const SCRIPT_VERSION = '109.8';
 
     // 在线更新源：指向你托管的 .user.js（GitHub raw / 私有静态站均可，需支持跨域）
-    const UPDATE_URL = 'https://cdn.jsdelivr.net/gh/xback111/fc-auto-dial@main/fc-auto-dial.user.js';
+    const UPDATE_URL = 'https://gh-proxy.com/https://raw.githubusercontent.com/xback111/fc-auto-dial/main/fc-auto-dial.user.js';
 
     // =====================================================================
     // 在线更新引导：检测到暂存的新版本代码则直接执行并放弃旧逻辑
@@ -176,7 +176,15 @@
         let countOther = parseInt(localStorage.getItem('fc_count_other')) || 0;
         let countWorkPhone = parseInt(localStorage.getItem('fc_count_workphone')) || 0;
 
-        let rawHistory = JSON.parse(localStorage.getItem('fc_amount_history')) || [];
+        // 安全解析：历史数据损坏时不能中断整个脚本启动
+        let rawHistory = [];
+        try {
+            const _h = JSON.parse(localStorage.getItem('fc_amount_history'));
+            if (Array.isArray(_h)) rawHistory = _h;
+        } catch (e) {
+            rawHistory = [];
+            localStorage.removeItem('fc_amount_history');
+        }
         let amountHistory = rawHistory.slice(-3);
 
         let isCalling = false;
@@ -407,7 +415,10 @@
                     log(`ℹ️ 系统+手机 已开启，但未开「工作机」，暂不联动`, 'orange');
                 }
             }
-            pendingWorkItem = null;
+            // 通话或手机拨打过程中不能清空联动标记，否则挂机后不会转工作机
+            if (!isCalling && !isProcessingWorkPhone) {
+                pendingWorkItem = null;
+            }
 
             if (isAntiSleepMode) {
                 preventSystemSleep();
@@ -598,7 +609,8 @@
         function checkVisibleCallingPanel() {
             if (document.body.innerText.includes('置忙')) return false;
 
-            const elements = document.querySelectorAll('*');
+            // 只扫描可能承载按钮文案的节点，避免每 500ms 遍历全页元素导致卡顿
+            const elements = document.querySelectorAll('button, [role="button"], a, span, div');
             for (let el of elements) {
                 if (el.children.length === 0) {
                     const text = el.textContent.trim();
@@ -763,7 +775,7 @@
                         waitAndClickCard1();
                     }, 1000);
                 } else {
-                    log(`⚠️ 未找到 mtdicon-phone`, 'red');
+                    log(`⚠️ 未找到工作机图标，该号码手机外呼已跳过；可点「下一个」继续`, 'red');
                     isProcessingWorkPhone = false;
                     isRunning = false; updateButtonUI();
                 }
@@ -951,7 +963,13 @@
         // ================= 5. 多线程后台定时器 (Web Worker) =================
         window.addEventListener('storage', (e) => {
             if (e.key === 'fc_amount_history') {
-                let raw = JSON.parse(e.newValue) || [];
+                let raw = [];
+                try {
+                    raw = JSON.parse(e.newValue) || [];
+                } catch (err) {
+                    raw = [];
+                }
+                if (!Array.isArray(raw)) raw = [];
                 amountHistory = raw.slice(-3);
                 updateCountUI();
             }
@@ -1200,8 +1218,8 @@
                             dialByWorkPhone(it);
                         }
                     } else {
-                        if (Date.now() - dialStartTime > 3000) {
-                            log("⚠️ 无响应跳过", 'orange');
+                        if (Date.now() - dialStartTime > 8000) {
+                            log("⚠️ 8秒无通话响应，跳过", 'orange');
                             isCalling = false;
                             lastDialTime = Date.now();
 
