@@ -5,8 +5,8 @@
 // @description  新增「系统+手机」联动外呼（先系统外呼、挂机后自动转工作机外呼，完成后手动点下一个）；修复休息模式下全屏告警只在一个界面生效的问题，实现跨网页同步 (修复工作机右侧新增云手机导致误点问题，修复本+其模式下优先拨打本人)
 // @match        https://fc-ops.sankuai.com/*
 // @grant        none
-// @updateURL    https://raw.githubusercontent.com/你的用户名/你的仓库/main/fc-auto-dial.user.js
-// @downloadURL  https://raw.githubusercontent.com/你的用户名/你的仓库/main/fc-auto-dial.user.js
+// @updateURL    https://cdn.jsdelivr.net/gh/xback111/fc-auto-dial@main/fc-auto-dial.user.js
+// @downloadURL  https://cdn.jsdelivr.net/gh/xback111/fc-auto-dial@main/fc-auto-dial.user.js
 // ==/UserScript==
 
 (function () {
@@ -18,7 +18,7 @@
     const SCRIPT_VERSION = '109.4';
 
     // 在线更新源：指向你托管的 .user.js（GitHub raw / 私有静态站均可，需支持跨域）
-    const UPDATE_URL = 'https://raw.githubusercontent.com/你的用户名/你的仓库/main/fc-auto-dial.user.js';
+    const UPDATE_URL = 'https://cdn.jsdelivr.net/gh/xback111/fc-auto-dial@main/fc-auto-dial.user.js';
 
     // =====================================================================
     // 在线更新引导：检测到暂存的新版本代码则直接执行并放弃旧逻辑
