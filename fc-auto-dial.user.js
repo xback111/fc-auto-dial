@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         美团FC-可视化自定义批量外呼
 // @namespace    http://tampermonkey.net/
-// @version      109.4
-// @description  新增「系统+手机」联动外呼（先系统外呼、挂机后自动转工作机外呼，完成后手动点下一个）；修复休息模式下全屏告警只在一个界面生效的问题，实现跨网页同步 (修复工作机右侧新增云手机导致误点问题，修复本+其模式下优先拨打本人)
+// @version      109.5
+// @description  优化功能
 // @match        https://fc-ops.sankuai.com/*
 // @grant        none
 // @updateURL    https://cdn.jsdelivr.net/gh/xback111/fc-auto-dial@main/fc-auto-dial.user.js
