@@ -15,7 +15,7 @@
     // =====================================================================
     // 配置区
     // =====================================================================
-    const SCRIPT_VERSION = '109.4';
+    const SCRIPT_VERSION = '109.5';
 
     // 在线更新源：指向你托管的 .user.js（GitHub raw / 私有静态站均可，需支持跨域）
     const UPDATE_URL = 'https://cdn.jsdelivr.net/gh/xback111/fc-auto-dial@main/fc-auto-dial.user.js';
