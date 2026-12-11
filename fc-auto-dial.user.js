@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         美团FC-可视化自定义批量外呼
 // @namespace    http://tampermonkey.net/
-// @version      110.1
+// @version      110.2
 // @description  测试更新
 // @author       张元庆
 // @match        https://fc-ops.sankuai.com/*
@@ -16,7 +16,7 @@
     // =====================================================================
     // 配置区
     // =====================================================================
-    const SCRIPT_VERSION = '110.1';
+    const SCRIPT_VERSION = '110.2';
 
     // 在线更新源：指向你托管的 .user.js（GitHub raw / 私有静态站均可，需支持跨域）
     const UPDATE_URL = 'https://gh-proxy.com/https://raw.githubusercontent.com/xback111/fc-auto-dial/main/fc-auto-dial.user.js';
