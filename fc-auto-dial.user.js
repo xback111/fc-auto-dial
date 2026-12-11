@@ -3,6 +3,7 @@
 // @namespace    http://tampermonkey.net/
 // @version      110.1
 // @description  测试更新
+// @author       张元庆
 // @match        https://fc-ops.sankuai.com/*
 // @grant        none
 // @updateURL    https://gh-proxy.com/https://raw.githubusercontent.com/xback111/fc-auto-dial/main/fc-auto-dial.user.js
