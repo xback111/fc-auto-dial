@@ -1182,8 +1182,8 @@
                             dialByWorkPhone(it);
                         }
                     } else {
-                        if (Date.now() - dialStartTime > 8000) {
-                            log("⚠️ 8秒无通话响应，跳过", 'orange');
+                        if (Date.now() - dialStartTime > 3000) {
+                            log("⚠️ 3秒无通话响应，跳过", 'orange');
                             isCalling = false;
                             lastDialTime = Date.now();
 
@@ -2479,8 +2479,8 @@
                             dialByWorkPhone(it);
                         }
                     } else {
-                        if (Date.now() - dialStartTime > 8000) {
-                            log("⚠️ 8秒无通话响应，跳过", 'orange');
+                        if (Date.now() - dialStartTime > 3000) {
+                            log("⚠️ 3秒无通话响应，跳过", 'orange');
                             isCalling = false;
                             lastDialTime = Date.now();
 
